@@ -65,19 +65,51 @@ iPhone'a kendi uygulamanı kurmak için **Apple Developer Program** üyeliği ge
 
 #### Ücretsiz yol: Mac ve Xcode ile (Apple Developer gerekmez)
 
-Mac'in varsa ücretli üyelik olmadan, ücretsiz Apple kimliğinle kurabilirsin. Tek fark: bu yolla kurulan uygulama **7 gün sonra açılmaz**, aynı komutla yeniden yüklemen gerekir (koşu geçmişin silinmez).
+Ücretli üyelik olmadan, ücretsiz Apple kimliğinle kurabilirsin. Tek fark: bu yolla kurulan uygulama **7 gün sonra açılmaz**, en alttaki komutla yeniden yüklemen gerekir (koşu geçmişin silinmez). Bu yolda EAS ve yukarıdaki "Hazırlık" adımları gerekmez.
 
-1. Mac'te App Store'dan **Xcode**'u kur ve bir kez açıp ek bileşenleri yüklemesine izin ver.
-2. Xcode'da **Settings > Accounts**'ta **+** ile Apple kimliğini ekle.
-3. CocoaPods'u kur: `brew install cocoapods` (Homebrew yoksa [brew.sh](https://brew.sh)).
-4. iPhone'u kabloyla Mac'e bağla, telefonda **"Bu Bilgisayara Güven"**'e bas. **Ayarlar > Gizlilik ve Güvenlik > Geliştirici Modu**'nu aç.
-5. Proje klasöründe şunu çalıştır ve listeden iPhone'unu seç:
+**A. Mac'i hazırla (bir kez, yaklaşık 1 saat)**
+
+1. App Store'dan **Xcode**'u kur (büyük bir indirme). Bir kez aç, lisansı kabul et, **iOS** bileşenini yüklemesine izin ver.
+2. Xcode'da **Xcode > Settings > Accounts** bölümünde sol alttaki **+** ile **Apple ID** ekle ve Apple kimliğinle giriş yap.
+3. **Terminal**'i aç (Spotlight'ta "Terminal" yaz) ve Homebrew'u kur:
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+   Kurulum sonunda "Next steps" altında yazan iki satırı kopyalayıp çalıştır.
+4. Gerekli araçları kur:
+   ```bash
+   brew install node git cocoapods
+   ```
+5. Projeyi indir:
+   ```bash
+   git clone https://github.com/berkbayram6/run_app.git
+   cd run_app
+   npm install
+   ```
+
+**B. iPhone'u hazırla (bir kez)**
+
+6. iPhone'u kabloyla Mac'e bağla, telefonda **"Bu Bilgisayara Güven"**'e bas ve şifreni gir.
+7. iPhone'da **Ayarlar > Gizlilik ve Güvenlik > Geliştirici Modu**'nu aç, telefon yeniden başlar. (Bu seçenek görünmüyorsa önce 8. adımı bir kez çalıştır, sonra tekrar bak.)
+
+**C. Uygulamayı kur**
+
+8. Terminal'de `run_app` klasöründeyken çalıştır ve listeden iPhone'unu seç:
    ```bash
    npx expo run:ios --device --configuration Release
    ```
-   `Release` sayesinde uygulama bilgisayara bağlı olmadan, dışarıda tek başına çalışır.
-6. İmzalama (signing) hatası çıkarsa: `ios` klasöründeki `.xcworkspace` dosyasını Xcode'da aç, sol üstte projeyi seç, **Signing & Capabilities** sekmesinde **Team** olarak kendi adınla "(Personal Team)"ı seç, sonra 5. adımı tekrarla.
-7. Uygulama ilk açılışta "Güvenilmeyen Geliştirici" derse: iPhone'da **Ayarlar > Genel > VPN ve Cihaz Yönetimi**'nde kendi Apple kimliğine dokunup **Güven**'e bas.
+   İlk sefer 10 ila 20 dakika sürer. Takım (team) sorarsa kendi adınla **"(Personal Team)"**'i seç. `Release` sayesinde uygulama bilgisayara bağlı olmadan, dışarıda tek başına çalışır.
+9. Uygulama açılırken **"Güvenilmeyen Geliştirici"** derse: iPhone'da **Ayarlar > Genel > VPN ve Cihaz Yönetimi**'nde kendi Apple kimliğine dokunup **Güven**'e bas, sonra uygulamayı tekrar aç.
+10. Konum izni sorulunca önce **"Uygulamayı Kullanırken"**, koşuyu başlatınca ikinci soruda **"Her Zaman İzin Ver"**'i seç.
+
+**İmzalama (signing) hatası çıkarsa:** `open ios/*.xcworkspace` ile projeyi Xcode'da aç, soldaki listeden en üstteki projeye tıkla, **Signing & Capabilities** sekmesinde **Team** olarak "(Personal Team)"ı seç. "Bundle Identifier" hatası verirse sonuna bir şey ekle (ör. `com.berkbayram6.runapp2`). Sonra 8. adımı tekrarla.
+
+**7 gün dolunca:** iPhone'u bağla ve şunu çalıştır:
+```bash
+cd run_app
+git pull
+npx expo run:ios --device --configuration Release
+```
 
 ### Android için
 
